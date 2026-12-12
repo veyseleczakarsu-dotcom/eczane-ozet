@@ -146,7 +146,7 @@ $('bildirim-ac').addEventListener('click', async () => {
 });
 $('bildirim-test').addEventListener('click', async () => {
   const msg = $('bildirim-mesaj'); msg.textContent = 'Gönderiliyor…';
-  try { const r = await fonksiyon('POST', { islem: 'test' }); msg.textContent = r.gonderilen + ' cihaza deneme bildirimi gönderildi.'; }
+  try { const r = await fonksiyon('POST', { islem: 'test' }); msg.textContent = r.gonderilen === r.toplam ? r.gonderilen + ' cihaza deneme bildirimi gönderildi.' : r.toplam + ' cihazdan ' + (r.toplam - r.gonderilen) + ' tanesine gönderilemedi.'; }
   catch (e) { msg.textContent = 'Olmadı: ' + e.message; }
 });
 

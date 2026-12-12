@@ -1,5 +1,5 @@
 // Eczane Özet service worker: çevrimdışı kabuk + bildirimler
-const SURUM = 'eczane-ozet-v1';
+const SURUM = 'eczane-ozet-v2';
 const KABUK = ['./', './index.html', './app.js', './style.css', './manifest.webmanifest', './icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {

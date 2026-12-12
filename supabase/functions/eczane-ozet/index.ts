@@ -43,7 +43,7 @@ function bildirimMetni(o: Record<string, any>) {
 
 async function bildirimGonder(baslik: string, govde: string, etiket: string) {
   const { pub, priv } = await vapid();
-  webpush.setVapidDetails("mailto:bildirim@eczane-ozet.invalid", pub, priv);
+  webpush.setVapidDetails("https://veyseleczakarsu-dotcom.github.io", pub, priv);
   const { data: abonelikler } = await admin.from("ozet_abonelik").select("endpoint, abonelik");
   let gonderilen = 0;
   for (const a of abonelikler ?? []) {
