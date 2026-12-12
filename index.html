@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eczane Özet</title>
+  <meta name="theme-color" content="#1f6f5c">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Eczane Özet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="marka"><img src="icons/icon-192.png" alt="" width="32" height="32"><span>Eczane Özet</span></div>
+    <button id="cikis" class="metin-dugme" hidden>Çıkış</button>
+  </header>
+
+  <main id="uygulama">
+    <section id="giris" class="kart" hidden>
+      <h1>Giriş yapın</h1>
+      <p class="soluk">Majistral Stok'ta kullandığınız e-posta ve şifreyle girebilirsiniz.</p>
+      <form id="giris-form">
+        <label>E-posta<input type="email" name="eposta" autocomplete="username" required></label>
+        <label>Şifre<input type="password" name="sifre" autocomplete="current-password" required></label>
+        <button type="submit" class="ana-dugme">Giriş</button>
+        <button type="button" id="sifre-unuttum" class="metin-dugme">Şifremi unuttum</button>
+        <p id="giris-mesaj" class="mesaj" role="status"></p>
+      </form>
+    </section>
+
+    <section id="ozet" hidden>
+      <div class="gun-sec">
+        <button id="onceki" class="ikon-dugme" aria-label="Önceki gün">‹</button>
+        <div><div id="tarih" class="tarih">—</div><div id="ornek-etiket" class="etiket" hidden>Örnek veri</div></div>
+        <button id="sonraki" class="ikon-dugme" aria-label="Sonraki gün">›</button>
+      </div>
+
+      <div class="kart">
+        <h2>Günün özeti</h2>
+        <ul id="ozet-liste" class="ozet-liste"></ul>
+      </div>
+
+      <div id="bildirim-kart" class="kart bildirim">
+        <div>
+          <strong id="bildirim-baslik">Telefon bildirimi</strong>
+          <p id="bildirim-aciklama" class="soluk">Her akşam günün özeti telefonunuzun ekranına gelsin.</p>
+        </div>
+        <div class="dugmeler">
+          <button id="bildirim-ac" class="ana-dugme">Bildirimleri aç</button>
+          <button id="bildirim-test" class="ikinci-dugme" hidden>Deneme bildirimi</button>
+        </div>
+        <p id="bildirim-mesaj" class="mesaj" role="status"></p>
+      </div>
+
+      <details class="kart ayrinti">
+        <summary>Grafikler ve ayrıntılar</summary>
+        <h3>Son 30 gün ciro</h3>
+        <div id="seri" class="seri" role="img" aria-label="Son 30 günün günlük cirosu"></div>
+        <h3>En çok ciro getiren ilaçlar</h3>
+        <div id="ilaclar" class="cubuklar"></div>
+        <h3>Tedavi gruplarına göre kutu</h3>
+        <div id="tedavi" class="cubuklar"></div>
+        <h3>Günün en kârlı hastaları</h3>
+        <div id="hastalar" class="cubuklar"></div>
+      </details>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
